@@ -3,6 +3,7 @@
 .vercelignore
 AGENTS.md
 .vercel
+.vite-hooks/
 scripts/
 tests/
 __pycache__/

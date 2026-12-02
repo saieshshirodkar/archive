@@ -3,21 +3,25 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview",
     "doctor": "react-doctor . --verbose",
     "test": "uv run python -m unittest discover -s tests && uv run python scripts/check.py",
-    "lint": "oxlint src && uv run ruff check scripts/ tests/ && uv run ruff format --check scripts/ tests/"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-react-swc": "^4.3.3",
-    "oxlint": "^1.96.0",
-    "react-doctor": "^0.9.23",
-    "vite": "^8.4.1"
+    "lint": "vp lint src && uv run ruff check scripts/ tests/ && uv run ruff format --check scripts/ tests/",
+    "prepare": "vp config"
   },
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "react-doctor": "^0.9.23",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vite-plus": "1.8.0"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
   }
 }

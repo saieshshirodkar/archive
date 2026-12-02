@@ -1,17 +1,18 @@
 # Archive — saiesh-archive
 
-Personal media catalog for books, animanga, movies, and TV shows. Plain React 19 + Vite SPA, deployed on Vercel.
+Personal media catalog for books, animanga, movies, and TV shows. React 19 + Vite 8 managed by Vite+ (`vp`), deployed on Vercel.
 
 **This file is mostly about the data workflow.** Most requests are "add this" or "rate this". Read Workflow before touching `src/data/`.
 
 ## Stack
 
-- Vite 8 + `@vitejs/plugin-react-swc`, React 19, plain JSX (no TypeScript)
+- Vite+ 1.8 (`vp`) manages Vite 8 core (`@voidzero-dev/vite-plus-core`), Node, and the package manager; React 19, plain JSX, no TypeScript
+- `@vitejs/plugin-react` wrapped in `lazyPlugins` in `vite.config.js`; Vite+ core recommends it over the SWC plugin here
 - One client-rendered app in `src/App.jsx`; no SSR, no routing, no data fetching
 - Google Fonts: Geist + Geist Mono
 - Python dev via `uv` (`pyproject.toml`, dev dep `ruff`), venv at `.venv/`
-- Bun is the JS runtime and package manager (`bun.lock`); use `bun run <script>`, never npm
-- Lint: oxlint on JS, ruff on Python. React Doctor via `bun run doctor`
+- Bun remains the package manager (`bun.lock`); use `vp install`, `vp add`, `vp check`, `vp build`. Never npm directly
+- `vp` runs built-in tools (format, lint, test, build); `vpr` runs a package.json script. The Python tests are a script, so use `vpr test`, not `vp test`
 - Deployed on Vercel via `vercel --prod`
 
 ## Layout
@@ -20,9 +21,10 @@ Personal media catalog for books, animanga, movies, and TV shows. Plain React 19
 /
 ├── AGENTS.md               # This file
 ├── index.html              # Vite entry: fonts, favicon, #root, noscript
-├── vite.config.js          # React plugin only
-├── package.json            # dev/build/preview/doctor/test/lint scripts
+├── vite.config.js          # vite-plus defineConfig: staged/fmt/lint + lazy React plugin
+├── package.json            # scripts delegate dev/build/preview to vp
 ├── bun.lock                # JS lockfile
+├── .vite-hooks/            # Vite+ Git hook dispatcher (pre-commit runs vp staged)
 ├── vercel.json             # cache headers only; Vercel detects Vite
 ├── .vercelignore           # keeps scripts/, tests/, config and Python files out of the upload
 ├── src/
@@ -111,20 +113,20 @@ uv run python scripts/check.py
 
 Run from repo root with `uv run`. `archive.py` is shared lib (not executed directly).
 
-| script | use |
-|---|---|
-| `archive.py` | paths, load/save, lookup, move, validate |
-| `add.py` | add one entry + cover |
-| `check.py` | validate all four |
-| `cover.py` | install cover / `--audit` |
-| `query.py` | `date/find/top/latest/show` |
-| `rate.py` | rate in place / `--position` / `--date` (movies) |
-| `reorder.py` | move / rename / `--sort` (not movies) |
-| `remove.py` | delete entry + cover |
+| script       | use                                              |
+| ------------ | ------------------------------------------------ |
+| `archive.py` | paths, load/save, lookup, move, validate         |
+| `add.py`     | add one entry + cover                            |
+| `check.py`   | validate all four                                |
+| `cover.py`   | install cover / `--audit`                        |
+| `query.py`   | `date/find/top/latest/show`                      |
+| `rate.py`    | rate in place / `--position` / `--date` (movies) |
+| `reorder.py` | move / rename / `--sort` (not movies)            |
+| `remove.py`  | delete entry + cover                             |
 
 `save()` validates **before** writing, then writes through a temp file and `os.replace()`. A failed validation never reaches disk, so a bad command can't leave the repo broken.
 
-Lint: `bun run lint` runs oxlint on `src/` (JS/TS) plus Ruff check and format on `scripts/` and `tests/` (line length 88, rules E4/E7/E9/F/UP/EXE).
+Format and lint JS with `vp check --fix` / `vp check` (Vite+ oxlint + oxfmt). Python still uses Ruff: line length 88, rules E4/E7/E9/F/UP/EXE.
 
 ## Tests
 
@@ -146,7 +148,7 @@ Covers `move()` in both directions, the `--before`/`--after` anchor math, `norma
 - Project is linked through `.vercel/project.json` (gitignored). `vercel whoami` checks auth; if the link is missing, `vercel link --yes --project saiesh-archive` restores it. Project name owns `saiesh-archive.vercel.app`.
 - `vercel.json` carries the cache policy: `/assets/(.*)` is `max-age=300, must-revalidate` so a `cover.py --force` replacement lands within five minutes. Never add `immutable` or long `stale-while-revalidate` to covers — that is what forced hard refreshes. Data is bundled into the JS at build time, so there is no `/data/` endpoint and no `no-store` rule.
 - `.vercelignore` is a deny-list, not a replacement for Vercel's defaults. Keep `index.html`, `vite.config.js`, `src/` and `public/` uploadable (Vite needs the source at build time); keep `scripts/`, `tests/`, `AGENTS.md`, Python and project config out. Without it, `.env.local` and the whole repo would ship.
-- User checks UI in browser. `bun run doctor`, `bun run build` and `check.py` are enough for a quick pass. A headless browser run is a useful supplement for the states that are awkward to reach by hand (failed fetch, empty category, arrow-key traversal), but it is not a substitute for the user's own look at the page.
+- User checks UI in browser. `vp check`, `vp build` and `check.py` are enough for a quick pass; `vpr doctor` gives React feedback. A headless browser run is a useful supplement, but it is not a substitute for the user's own look at the page.
 - Never `pkill -f` a pattern in your own command. Capture `$!`, `kill $PID`.
 - No comments in JS/CSS code. Scripts: minimal comments only when needed, code should read clearly.
 - `.env.local` holds a legacy Vercel token, gitignored, never commit/share. `.vercelignore` excludes it from uploads. Live Vercel auth lives in `~/.local/share/com.vercel.cli/`, outside the repo.
@@ -157,12 +159,13 @@ Covers `move()` in both directions, the `--before`/`--after` anchor math, `norma
 ## Commands
 
 ```bash
-bun run dev                                                                # dev server
-bun run build                                                              # production build
-bun run preview                                                            # preview dist/
-bun run doctor                                                             # React Doctor feedback
-bun run test                                                               # tests + data validation
-bun run lint                                                               # oxlint + ruff
+vp install                                                                 # install deps (bun under the hood)
+vp dev                                                                     # dev server
+vp build                                                                   # production build
+vp preview                                                                 # preview dist/
+vp check                                                                   # format + lint + type errors
+vpr doctor                                                                 # React Doctor feedback
+vpr test                                                                   # Python tests + data validation
 vercel --prod                                                              # deploy
 vercel whoami                                                              # auth check
 uv run python scripts/check.py                                             # validate data

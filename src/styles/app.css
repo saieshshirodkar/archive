@@ -15,8 +15,8 @@
   --gold-shadow: rgba(249, 226, 175, 0.15);
   --gold-aura: 0 0 24px rgba(249, 226, 175, 0.12), 0 0 2px rgba(249, 226, 175, 0.3);
 
-  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'Geist Mono', monospace;
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", monospace;
 
   --radius-pill: 9999px;
   --radius-cover: 6px;

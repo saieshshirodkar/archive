@@ -6,16 +6,16 @@ retype into every command.
 
 ## Scripts
 
-| script | does |
-|---|---|
+| script       | does                                                                                           |
+| ------------ | ---------------------------------------------------------------------------------------------- |
 | `archive.py` | shared library — categories, key order, dates, slugs, load/save, validation. Not run directly. |
-| `add.py` | add an entry to any category, optionally fetching its cover |
-| `cover.py` | download and resize covers, or audit the ones on disk |
-| `rate.py` | rate an entry in place, move it with `--position`, or set a movie's date |
-| `reorder.py` | move, rename, or bulk-sort entries |
-| `remove.py` | delete an entry and its cover, then renumber |
-| `query.py` | read-only: dates, find, top, latest, show |
-| `check.py` | validate all four categories |
+| `add.py`     | add an entry to any category, optionally fetching its cover                                    |
+| `cover.py`   | download and resize covers, or audit the ones on disk                                          |
+| `rate.py`    | rate an entry in place, move it with `--position`, or set a movie's date                       |
+| `reorder.py` | move, rename, or bulk-sort entries                                                             |
+| `remove.py`  | delete an entry and its cover, then renumber                                                   |
+| `query.py`   | read-only: dates, find, top, latest, show                                                      |
+| `check.py`   | validate all four categories                                                                   |
 
 ## Quick start
 
@@ -87,7 +87,7 @@ list on every save by `normalise()`. Never trusted from the previous state.
   rather than writing a list that breaks the ordering invariant.
 
 **Moving** — `archive.move()` takes the index the entry sits at and the index
-it should end up at, in the array *after* the move. `reorder.py` turns a
+it should end up at, in the array _after_ the move. `reorder.py` turns a
 `--before`/`--after` anchor into that target index via `anchor_target()`, which
 accounts for the anchor shifting when the moved entry came from before it.
 
@@ -132,14 +132,14 @@ disk), so a list can be checked before anything is written. The checks each
 correspond to a bug that actually happened here:
 
 - ids sequential from 1 — a split insert leaves them inconsistent
-- exact key set *and* key order — schema drift
+- exact key set _and_ key order — schema drift
 - referenced covers vs files on disk — catches a wrong path and an orphan file
 - no duplicate `cover_url` — this caught Fearless pointing at `fearful.webp`,
   which rendered two different books as one image
 - movies sorted by date
 - rating format and range
 
-`save()` runs both halves of the validation *before* it opens the data file,
+`save()` runs both halves of the validation _before_ it opens the data file,
 then writes through a temporary file and `os.replace()`. A command that would
 have produced invalid data therefore fails with the file untouched, instead of
 leaving a broken `src/data/*.json` behind and raising afterwards.
