@@ -14,6 +14,8 @@ const CATEGORIES = [
 const DATA = { books, animanga, movies, shows };
 const KEY = "selectedCategory";
 const EAGER_COUNT = 4;
+const PILL_EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
+const PILL_TRANSITION = `transform 0.3s ${PILL_EASE}, width 0.3s ${PILL_EASE}`;
 
 function savedCategory() {
   try {
@@ -129,12 +131,12 @@ function BackToTop({ visible, onClick }) {
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        width="20"
-        height="20"
+        width="18"
+        height="18"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        stroke-width="2"
+        stroke-width="1.5"
         stroke-linecap="round"
         stroke-linejoin="round"
         aria-hidden="true"
@@ -167,15 +169,17 @@ export default function App() {
       if (!tabs || !indicator || !button) return;
       const track = tabs.getBoundingClientRect();
       const box = button.getBoundingClientRect();
+      const transition = reducedMotion() ? "none" : PILL_TRANSITION;
       if (instant || !placed.current) {
         placed.current = true;
         indicator.style.transition = "none";
         indicator.style.width = `${box.width}px`;
         indicator.style.transform = `translateX(${box.left - track.left}px)`;
         void indicator.offsetWidth;
-        indicator.style.transition = "";
+        indicator.style.transition = transition;
         return;
       }
+      indicator.style.transition = transition;
       indicator.style.width = `${box.width}px`;
       indicator.style.transform = `translateX(${box.left - track.left}px)`;
     },
@@ -303,7 +307,7 @@ export default function App() {
           aria-busy="false"
         >
           {entries.length === 0 ? (
-            <div className="empty-state">No {meta.label.toLowerCase()} yet.</div>
+            <div className="empty-state">No {meta.label.toLowerCase()} yet</div>
           ) : (
             entries.map((entry, index) => <Card key={entry.id} entry={entry} index={index} />)
           )}

@@ -54,10 +54,10 @@ Keep these behaviors:
 - **Render:** `entries.map()` over the selected array; `<section key={category}>` remounts the grid for the fade. `smoothTop()` animates scrolling with `requestAnimationFrame` easing (420ms, cancelable by wheel/touch), instant under reduced motion. No CSS `scroll-behavior:smooth`; `overflow-anchor:none;`, `history.scrollRestoration='manual'`, scroll to top on switch.
 - **Scroll performance:** `content-visibility:auto` on cards needs `--card-intrinsic` close to real card height or the scrollbar jitters; the 540px breakpoint uses 360px for the two-column phone layout. Don't add CSS smooth scroll back — it doesn't affect wheel input and fights the rAF easing.
 - **Images:** first 4 eager (`decoding=sync`, `fetchPriority=high`), rest lazy/async. Covers fill the grid column: `display:block; width:100%` with `aspect-ratio:2/3` + `object-fit:cover`. Every `<img>` carries `width`/`height` from its entry.
-- **States:** only empty (`No books yet.`) and success. Data is local, so loading/error states are dead code; don't reintroduce them.
+- **States:** only empty (`No books yet`) and success. Data is local, so loading/error states are dead code; don't reintroduce them.
 - **Tilt:** `tiltFor()` derives `--r` from a hash of id+title, stable across renders. Never `Math.random()`.
-- **Tabs:** ARIA tablist, roving tabindex, indicator via `getBoundingClientRect()`, first placement transition-free, re-measure on resize/orientationchange/fonts-ready/ResizeObserver. Stats come from the selected array, hidden ≤640px. Rounded corners (`--radius-pill:9999px`), back-to-top button circular.
-- **CSS:** `:root` owns all responsive values; `@media (max-width:640px)` overrides tokens only (except hiding `.stats` and clipping `.logo` ≤640px). Grid breakpoints 1100px→3 cols, 820px→2 cols; tilt halves ≤540px; `--tab-px:10px` ≤360px. New responsive value = token + override, not new selector.
+- **Tabs:** ARIA tablist, roving tabindex, indicator via `getBoundingClientRect()`, first placement transition-free, re-measure on resize/orientationchange/fonts-ready/ResizeObserver, pill-to-pill slide uses the inline cubic transition. Stats come from the selected array, hidden ≤640px. The tablist keeps `--radius-pill:9999px` and back-to-top stays circular; stats and retry use an 8px radius. Not everything is a pill.
+- **CSS:** `:root` owns all responsive values; `@media (max-width:640px)` overrides tokens only (except hiding `.stats` and clipping `.logo` ≤640px). Grid breakpoints 1100px→3 cols, 820px→2 cols; tilt halves ≤540px; `--tab-px:10px` ≤360px. New responsive value = token + override, not new selector. Spacing on the 4px grid; one easing curve, `--ease-pill: cubic-bezier(0.16,1,0.3,1)` (the pill's original springy curve); mono metadata uses `font-variant-numeric: tabular-nums`. No colored glows, colored shadows or drop shadows on covers.
 - **Media query order:** descending by breakpoint (1100 → 820 → 640 → 540 → 360). With `max-width` queries the narrowest must come last or its `:root` overrides get beaten by the wider block.
 - **State container:** `.empty-state` needs `grid-column: 1 / -1`, or it gets trapped in the first grid column.
 - **Mobile:** html 112.5%→100%, tab height 44px minimum. Keep `viewport-fit=cover`, `env()` with `0px` fallback, horizontal padding in `.container` only, `overflow-wrap:break-word` + `minmax(0,1fr)`. The `<h1>` stays in the accessibility tree on mobile via clip, not `display:none`.
@@ -70,10 +70,10 @@ Dials: `ENERGY 2 / RHYTHM 2 / MOTION 1` (lavender cover grid, per-card tilt, hov
 
 - Lavender + Geist = Catppuccin-style minimal, lets covers carry the color.
 - Geist Mono for index/rating/dates = metadata reads as data, not decoration.
-- Gold only on 10/10 = one accent for the one thing worth flagging.
+- Gold only on 10/10 = one accent for the one thing worth flagging. No glow, colored shadow or aura; gold text and a hairline only.
 - Pill tabs = simple chrome, circular back-to-top only.
 - Hairline separators stay quiet behind covers; text contrast is AA.
-- Lucide chevron-up = single 20px stroke icon, relevance is "scroll to top".
+- Lucide chevron-up = single 18px icon at 1.5 stroke, relevance is "scroll to top".
 - Per-card tilt = calm random rotate with no drift, halved on small screens.
 
 ## Data rules

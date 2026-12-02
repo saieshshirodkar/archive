@@ -10,10 +10,7 @@
   --text-muted: #a6adc8;
   --text-faint: #7f849c;
   --gold: #f9e2af;
-  --gold-glow: rgba(249, 226, 175, 0.15);
   --gold-border: rgba(249, 226, 175, 0.35);
-  --gold-shadow: rgba(249, 226, 175, 0.15);
-  --gold-aura: 0 0 24px rgba(249, 226, 175, 0.12), 0 0 2px rgba(249, 226, 175, 0.3);
 
   --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "Geist Mono", monospace;
@@ -34,7 +31,7 @@
   --pill-pad: 6px;
   --header-pad: 12px;
   --tab-h: 44px;
-  --tab-px: 14px;
+  --tab-px: 12px;
   --tab-py: 8px;
   --fs-tab: 0.78rem;
 
@@ -120,7 +117,6 @@ body {
   font-weight: 600;
   font-size: 0.95rem;
   line-height: 1;
-  letter-spacing: -0.02em;
   color: var(--text);
 }
 
@@ -203,10 +199,11 @@ body {
   font-size: 0.7rem;
   line-height: 1;
   letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
   color: var(--text-muted);
   background: var(--surface-pill);
   border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
+  border-radius: 8px;
   padding: 6px 12px;
   user-select: none;
 }
@@ -230,21 +227,16 @@ body {
   }
 }
 
-.book-card,
-.skeleton-card {
+.book-card {
   display: flex;
   flex-direction: column;
   min-width: 0;
-}
-
-.book-card {
   transform: rotate(var(--r, 0deg));
   content-visibility: auto;
   contain-intrinsic-size: auto var(--card-intrinsic);
 }
 
-.book-content,
-.skeleton-body {
+.book-content {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -256,7 +248,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   padding: 0 2px;
 }
 
@@ -269,6 +261,7 @@ body {
   font-family: var(--font-mono);
   font-size: var(--fs-index);
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
 
@@ -280,7 +273,6 @@ body {
   overflow: hidden;
   aspect-ratio: 2 / 3;
   contain: layout paint style;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
   transition: none;
 }
 
@@ -306,6 +298,7 @@ body {
   line-height: 1.4;
   font-family: var(--font-mono);
   font-size: var(--fs-author);
+  font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
 
@@ -313,6 +306,7 @@ body {
   font-family: var(--font-mono);
   font-size: var(--fs-rating);
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
   color: var(--text);
   background: rgba(205, 214, 244, 0.06);
@@ -336,72 +330,14 @@ body {
   font-family: var(--font-mono);
   font-size: 0.8em;
   font-weight: 400;
+  font-variant-numeric: tabular-nums;
   color: var(--text-faint);
   flex-shrink: 0;
 }
 
 .is-legendary .rating-text {
-  background: var(--gold-glow);
   color: var(--gold);
   border: 1px solid var(--gold-border);
-  box-shadow: 0 0 12px var(--gold-shadow);
-}
-
-.is-legendary .book-cover-container {
-  box-shadow: var(--gold-aura);
-}
-
-.skeleton-body {
-  gap: 10px;
-}
-
-.skeleton-text {
-  height: 14px;
-  background: var(--surface);
-  border-radius: 4px;
-}
-
-.sk-index {
-  width: 56px;
-  height: 20px;
-}
-
-.sk-rating {
-  width: 40px;
-  height: 14px;
-}
-
-.sk-title {
-  width: 75%;
-  height: 18px;
-}
-
-.sk-meta {
-  width: 45%;
-  height: 12px;
-}
-
-.skeleton-cover {
-  width: 100%;
-  aspect-ratio: 2/3;
-  background: var(--surface);
-  border-radius: var(--radius-cover);
-}
-
-.skeleton-card,
-.skeleton-cover,
-.skeleton-text {
-  animation: pulse 1.5s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 0.4;
-  }
-  50% {
-    opacity: 0.8;
-  }
 }
 
 .error-placeholder,
@@ -452,7 +388,7 @@ body {
   min-height: 36px;
   padding: 0 20px;
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
+  border-radius: 8px;
   background: var(--surface-pill);
   color: var(--text);
   font-family: var(--font-mono);
@@ -577,7 +513,7 @@ body {
 
   .book-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 22px;
+    column-gap: 20px;
     row-gap: 40px;
   }
 }
@@ -592,7 +528,7 @@ body {
     --fs-rating: 0.7rem;
     --header-pad: 12px;
     --tab-h: 44px;
-    --tab-px: 14px;
+    --tab-px: 12px;
     --tab-py: 0px;
     --fs-tab: 0.8rem;
     --card-intrinsic: 520px;
