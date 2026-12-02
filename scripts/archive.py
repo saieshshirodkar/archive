@@ -9,8 +9,9 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = ROOT / "data"
-COVERS_DIR = ROOT / "assets" / "covers"
+DATA_DIR = ROOT / "src" / "data"
+PUBLIC_DIR = ROOT / "public"
+COVERS_DIR = PUBLIC_DIR / "assets" / "covers"
 TZ = ZoneInfo("Asia/Kolkata")
 
 CATEGORIES: dict[str, dict] = {
@@ -75,6 +76,12 @@ def covers_dir(category: str) -> Path:
 
 def cover_path(category: str, filename: str) -> Path:
     return covers_dir(category) / filename
+
+
+def resolve_cover(url: str) -> Path:
+    if url.startswith("assets/covers/"):
+        return PUBLIC_DIR / url
+    return ROOT / url
 
 
 def fail(message: str) -> int:
@@ -287,7 +294,7 @@ def validate_covers(category: str, entries: list[dict]) -> list[str]:
     for u in sorted(on_disk - referenced):
         problems.append(f"cover on disk but unused: {u}")
     for e in entries:
-        if not (ROOT / e["cover_url"]).exists():
+        if not resolve_cover(e["cover_url"]).exists():
             problems.append(f"id {e['id']}: missing file {e['cover_url']}")
     return problems
 

@@ -25,7 +25,7 @@ def run(args: argparse.Namespace) -> int:
         A.report_no_match(entries, args.title, args.cat, "--title", args.exact)
         return 1
     entry = entries.pop(index)
-    cover = A.ROOT / entry["cover_url"]
+    cover = A.resolve_cover(entry["cover_url"])
     if cover.is_file():
         stash = Path(tempfile.mkdtemp(prefix="archive-remove-")) / cover.name
         shutil.move(cover, stash)

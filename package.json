@@ -1,0 +1,23 @@
+{
+  "name": "archive",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check && tsc --noEmit",
+    "test": "uv run python -m unittest discover -s tests && uv run python scripts/check.py",
+    "lint": "uv run ruff check scripts/ tests/ && uv run ruff format --check scripts/ tests/"
+  },
+  "dependencies": {
+    "@astrojs/solid-js": "^8.0.0",
+    "@solidjs/web": "^2.0.4",
+    "astro": "^7.4.14",
+    "solid-js": "^2.0.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "6"
+  }
+}

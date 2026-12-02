@@ -1,56 +1,69 @@
 # Archive — saiesh-archive
 
-Personal media catalog for books, animanga, movies, and TV shows. Vanilla HTML/CSS/JS, no framework, deployed on Vercel as static assets.
+Personal media catalog for books, animanga, movies, and TV shows. Astro 7 static site with a SolidJS 2 island, deployed on Vercel.
 
-**This file is mostly about the data workflow.** Most requests are "add this" or "rate this". Read Workflow before touching `data/`.
+**This file is mostly about the data workflow.** Most requests are "add this" or "rate this". Read Workflow before touching `src/data/`.
 
 ## Stack
 
-- Vanilla HTML + CSS + JS, one CSS file + one JS file, no build step for the site itself
+- Astro 7 + `@astrojs/solid-js` 8, SolidJS 2 (`@solidjs/web`, strict TS via `astro/tsconfigs/strict`)
+- One hydrated island: `src/components/Archive.tsx`, `client:load`; everything else renders static
 - Google Fonts: Geist + Geist Mono
 - Python dev via `uv` (`pyproject.toml`, dev dep `ruff`), venv at `.venv/`
-- Deployed on Vercel static assets via `vercel --prod`
+- `bun.lock` is the JS lockfile; npm scripts work with the installed dependencies
+- Deployed on Vercel via `vercel --prod`
 
 ## Layout
 
 ```
 /
-├── index.html              # Entry: preloads + app.css + app.js
 ├── AGENTS.md               # This file
-├── app.css                 # All styles in one file, tokens first
-├── app.js                  # All JS in one file, no modules
-├── favicon.svg             # plain SVG glyph for the tab
-├── vercel.json             # static deploy + cache headers
+├── astro.config.ts         # site URL + Solid integration
+├── package.json            # dev/build/preview/check/test/lint scripts
+├── bun.lock                # JS lockfile
+├── tsconfig.json           # strict, @solidjs/web JSX
+├── vercel.json             # cache headers only; Vercel detects Astro
 ├── .vercelignore           # keeps scripts/, tests/, config and Python files out of the upload
-├── data/                   # books.json, animanga.json, movies.json, shows.json
-├── assets/covers/          # books/, anime/, movies/, shows/ — 400px webp q80
+├── src/
+│   ├── pages/index.astro              # static page, embeds books as initial payload
+│   ├── pages/data/[cat].json.ts       # four static JSON endpoints at /data/*.json
+│   ├── layouts/BaseLayout.astro       # head, fonts, favicon, noscript
+│   ├── components/Archive.tsx         # all UI state and rendering
+│   ├── components/types.ts            # Category/Entry types shared with the JSON import
+│   ├── styles/app.css                 # tokens first, one file
+│   └── data/                          # books.json, animanga.json, movies.json, shows.json
+├── public/
+│   ├── favicon.svg         # plain SVG glyph for the tab
+│   └── assets/covers/      # books/, anime/, movies/, shows/ — 400px webp q80
 ├── scripts/                # archive.py + add/check/cover/query/rate/remove/reorder
 ├── tests/                  # unittest suite for scripts/ (stdlib only)
 ├── pyproject.toml          # uv project, dev = ruff
 └── uv.lock
 ```
 
-`.vercel/` is CLI project state and gitignored.
+`.vercel/`, `.astro/` and `dist/` are generated state and gitignored.
 
-## Frontend (`app.css`, `app.js`)
+## Frontend (`src/components/Archive.tsx`, `src/styles/app.css`)
 
-Single files, no imports. Bundle order in `app.js` is dependency order: config → storage → state → utils → header → cards → renderer → indicator → data → main. Imports/exports stripped at bundle time; don't reintroduce per-file modules.
+Solid 2 components run once per mount. UI values live in signals/memos; effects use the two-phase `createEffect(compute, apply)` form (compute tracks, apply runs untracked and may return cleanup). Imperative work that must see fresh DOM on the next line calls `flush()`. `onSettled()` owns the window listeners and their cleanup.
 
 Keep these behaviors:
 
 - **Race guard:** `token` in `loadCategory()`; every `await` followed by `if (mine !== token) return`.
-- **Boot:** render header/grid once, `loadCategory()`, then `preloadCategory()` for all other ids on idle. Cached tab switch must check `entries.get()` before touching DOM (no skeleton flash).
-- **Switch:** 160ms opacity ramp only (`.4→1`). No translate, stagger, or fade-out. Skipped entirely under `prefers-reduced-motion` (check `REDUCE_MOTION`, not just CSS).
-- **Render:** `buildCardsHTML()` single string into `grid.innerHTML` once. No per-card `appendChild`, no entrance animation, no scroll anchoring. `scroll-behavior:auto; overflow-anchor:none;`, `history.scrollRestoration='manual'`, scroll to top on switch.
-- **Images:** first 4 eager (`decoding=sync`, `fetchpriority=high`), rest lazy/async. One delegated capture-phase `error` listener on grid. Covers fill the grid column: `display:block; width:100%` with `aspect-ratio:2/3` + `object-fit:cover` (crop to 2:3). Every `<img>` carries `width`/`height` from its entry so layout reserves space.
-- **Fetch priority:** the visible tab loads at `priority: 'high'`; idle preloads of the other three use `'low'` so background fetches don't compete with what the user is looking at.
-- **States:** loading (skeleton + `aria-busy="true"`), empty (`No books yet.`), error (`role="alert"`, message, focused Retry button that re-fetches). `aria-busy` must be set to `"false"` on the error path too, or the panel stays busy forever.
+- **Boot:** `index.astro` imports `books.json` and passes it as `initial`, so books render without a fetch. Other categories load through `load()` with a `pending` promise map (no duplicate requests), then idle-preload. Cached tab switch must read `cache()` before touching DOM (no skeleton flash). A saved category from `localStorage` is restored in `onSettled()`.
+- **Switch:** 160ms opacity ramp only (`.4→1`) via `gridEl.animate()`. No translate, stagger, or fade-out. Skipped entirely when `reduceMotion()` says so (`matchMedia`, not just CSS).
+- **Render:** `<For>` over `items()`, `<Switch>` for error/loading/empty. `commit()` calls `flush()` before `scrollTo()` and indicator measurement. `scroll-behavior:auto; overflow-anchor:none;`, `history.scrollRestoration='manual'`, scroll to top on switch.
+- **Images:** first 4 eager (`decoding=sync`, `fetchpriority=high`), rest lazy/async; `markAboveFold()` promotes visible lazy covers. One delegated capture-phase `error` listener on the grid. Covers fill the grid column: `display:block; width:100%` with `aspect-ratio:2/3` + `object-fit:cover` (crop to 2:3). Every `<img>` carries `width`/`height` from its entry so layout reserves space.
+- **Fetch priority:** the visible tab loads at `priority: 'high'`; idle preloads of the other three use `'low'`. Every fetch uses `cache: 'no-store'`; do not let the browser cache stale data.
+- **States:** loading (skeleton + `aria-busy="true"`), empty (`No books yet.`), error (`role="alert"`, message, focused Retry button that re-fetches and clears both `cache` and `pending`). `aria-busy` must be `"false"` on the error path too, or the panel stays busy forever.
 - **Tilt:** `tiltFor()` derives `--r` from a hash of id+title, so it is stable across renders. Do not go back to `Math.random()` per render, or the whole grid reshuffles its tilt on every tab switch.
-- **Tabs:** ARIA tablist, roving tabindex, indicator via `getBoundingClientRect()`, first placement transition-free, re-measure on resize/orientationchange/fonts-ready. Stats from `entries`, hidden ≤640px. Rounded corners (`--radius-pill:9999px`), back-to-top button is circular (`9999px`).
+- **Tabs:** ARIA tablist, roving tabindex, indicator via `getBoundingClientRect()`, first placement transition-free, re-measure on resize/orientationchange/fonts-ready/ResizeObserver. Stats come from `cache()`, hidden ≤640px. Rounded corners (`--radius-pill:9999px`), back-to-top button is circular (`9999px`).
 - **CSS:** `:root` owns all responsive values; `@media (max-width:640px)` overrides tokens only (except hiding `.stats` and clipping `.logo` ≤640px). Grid breakpoints 1100px→3 cols, 820px→2 cols; tilt halves ≤540px; `--tab-px:10px` ≤360px. `.book-card, .skeleton-card` share one flex rule. New responsive value = token + override, not new selector.
 - **Media query order:** descending by breakpoint (1100 → 820 → 640 → 540 → 360). With `max-width` queries the narrowest must come last or its `:root` overrides get beaten by the wider block.
 - **State containers:** `.empty-state`, `.error-state`, `.loading-state` need `grid-column: 1 / -1`, or they get trapped in the first grid column.
 - **Mobile:** html 112.5%→100%, tab height 44px minimum. Keep `viewport-fit=cover`, `env()` with `0px` fallback, horizontal padding in `.container` only, `overflow-wrap:break-word` + `minmax(0,1fr)`. The `<h1>` stays in the accessibility tree on mobile via clip, not `display:none`.
+
+Adding a category means updating `CATEGORIES`, `types.ts`, the Python `CATEGORIES` dict, the `[cat].json.ts` data map, and the `noscript` copy in `BaseLayout.astro`.
 
 ### Design reasons
 
@@ -72,9 +85,9 @@ Dials: `ENERGY 2 / RHYTHM 2 / MOTION 1` (lavender cover grid, per-card tilt, hov
   - movies: `id, title, year, date_watched, rating_text, cover_url, width, height`
   - shows: `id, title, rating_text, cover_url, width, height` (never `author`, `date_watched` or `year`)
 - `rating_text` always `X/10` or `X.Y/10`. **No TBR.** Empty rating is invalid now.
-- `date_watched` movies only, `DD-MM-YYYY`, decides `isMovie` in renderer. Written through `format_watched()`, so `1-2-2020` lands as `01-02-2020`.
+- `date_watched` movies only, `DD-MM-YYYY`; the renderer shows it in the author line when present. Written through `format_watched()`, so `1-2-2020` lands as `01-02-2020`.
 - Titles are unique per category. `add.py` refuses a duplicate and `reorder.py --rename` refuses a target that already exists.
-- `cover_url` relative path. Animanga lives in `assets/covers/anime/`, not `animanga/`. Always `400px` wide webp q80, `cover.py` verifies width.
+- `cover_url` relative path. Animanga lives in `public/assets/covers/anime/`, not `animanga/`. Always `400px` wide webp q80, `cover.py` verifies width.
 - Ordering: movies sorted by `date_watched` oldest first; books/animanga/shows append in insertion order. Shows order is user-placed, don't sort.
 
 ## Workflow
@@ -125,7 +138,7 @@ Ruff: `uv run ruff check scripts/ tests/` + `uv run ruff format --check scripts/
 uv run python -m unittest discover -s tests
 ```
 
-Covers `move()` in both directions, the `--before`/`--after` anchor math, `normalise()`, rating/date/slug parsing, every `validate_entries()` rule, `save()` atomicity, and the CLI behaviour of `add`/`rate`/`reorder` (including the refusals). The CLI tests redirect `archive.ROOT`/`DATA_DIR`/`COVERS_DIR` at a temp dir, so they never touch the real `data/`.
+Covers `move()` in both directions, the `--before`/`--after` anchor math, `normalise()`, rating/date/slug parsing, every `validate_entries()` rule, `save()` atomicity, and the CLI behaviour of `add`/`rate`/`reorder` (including the refusals). The CLI tests redirect `archive.ROOT`/`DATA_DIR`/`COVERS_DIR` at a temp dir, so they never touch the real `src/data/`.
 
 ## Gotchas
 
@@ -135,9 +148,9 @@ Covers `move()` in both directions, the `--before`/`--after` anchor math, `norma
 - Rating `7/5` is rejected; ratings are out of 10 only. `normalise_rating()` takes bare numbers (`8`, `8.5`) and stores `X/10`.
 - Deploy = Vercel only (`vercel --prod`). Confirm the production URL in CLI output before stopping. Push/commit need own words ("push", "commit"), never implied by deploy. Data edits never auto-deploy.
 - Project is linked through `.vercel/project.json` (gitignored). `vercel whoami` checks auth; if the link is missing, `vercel link --yes --project saiesh-archive` restores it. Project name owns `saiesh-archive.vercel.app`.
-- `vercel.json` carries the whole cache policy: `data/*.json` is `no-store` so edits show up on the next load, `assets/` is `max-age=300, must-revalidate` so a `cover.py --force` replacement lands within five minutes. Never add `immutable` or long `stale-while-revalidate` to either — that is what forced hard refreshes. `app.js` also fetches data with `cache: 'no-store'` as a second line of defense.
-- `.vercelignore` is a deny-list, not a replacement for Vercel's defaults. Keep `data/` and `assets/` uploadable; keep `scripts/`, `tests/`, `AGENTS.md`, Python and project config out. Without it, `.env.local` and the whole repo would ship.
-- User checks UI in browser. `node --check app.js` and `check.py` are enough for a quick pass. A headless browser run is a useful supplement for the states that are awkward to reach by hand (failed fetch, empty category, arrow-key traversal), but it is not a substitute for the user's own look at the page.
+- `vercel.json` carries the cache policy: `/data/(.*)` is `no-store` so edits show up on the next load, `/assets/(.*)` is `max-age=300, must-revalidate` so a `cover.py --force` replacement lands within five minutes. Never add `immutable` or long `stale-while-revalidate` to either — that is what forced hard refreshes. `load()` also fetches with `cache: 'no-store'` as a second line of defense. Astro's hashed `/_astro/` files keep their default long cache.
+- `.vercelignore` is a deny-list, not a replacement for Vercel's defaults. Keep `src/` and `public/` uploadable (Astro needs the source at build time); keep `scripts/`, `tests/`, `AGENTS.md`, Python and project config out. Without it, `.env.local` and the whole repo would ship.
+- User checks UI in browser. `npm run check`, `npm run build` and `check.py` are enough for a quick pass. A headless browser run is a useful supplement for the states that are awkward to reach by hand (failed fetch, empty category, arrow-key traversal), but it is not a substitute for the user's own look at the page.
 - Never `pkill -f` a pattern in your own command. Capture `$!`, `kill $PID`.
 - No comments in JS/CSS code. Scripts: minimal comments only when needed, code should read clearly.
 - `.env.local` holds a legacy Vercel token, gitignored, never commit/share. `.vercelignore` excludes it from uploads. Live Vercel auth lives in `~/.local/share/com.vercel.cli/`, outside the repo.
@@ -148,14 +161,17 @@ Covers `move()` in both directions, the `--before`/`--after` anchor math, `norma
 ## Commands
 
 ```bash
-vercel --prod                                                                 # deploy
-vercel whoami                                                                 # auth check
+npm run dev                                                                # dev server
+npm run build                                                              # production build
+npm run check                                                              # astro check + tsc
+npm test                                                                   # tests + data validation
+npm run lint                                                               # ruff check + format
+vercel --prod                                                              # deploy
+vercel whoami                                                              # auth check
 uv run python scripts/check.py                                             # validate data
 uv run python scripts/query.py date                                        # IST today
 uv run python -m unittest discover -s tests                                # test scripts/
 uv run ruff check scripts/ tests/ && uv run ruff format --check scripts/ tests/   # lint
-node --check app.js                                                     # syntax
-python3 -m http.server 8000                                                # dev server
 ```
 
 Prod: https://saiesh-archive.vercel.app

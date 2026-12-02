@@ -1,3 +1,13 @@
+---
+import '../styles/app.css'
+
+interface Props {
+  title?: string
+}
+
+const { title = 'Archive' } = Astro.props
+---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -5,18 +15,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="A personal catalog of books, animanga, movies, and shows." />
     <meta name="theme-color" content="#11111b" />
-    <title>Archive</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="app.css" />
   </head>
   <body>
-    <div id="root"></div>
     <noscript>
       <p class="noscript">
         This archive browses its catalog with JavaScript. Turn it on, or read the
@@ -24,6 +32,6 @@
         <code>data/movies.json</code> and <code>data/shows.json</code>.
       </p>
     </noscript>
-    <script defer src="app.js"></script>
+    <slot />
   </body>
 </html>

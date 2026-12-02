@@ -948,5 +948,35 @@
     "cover_url": "assets/covers/movies/mayookha.webp",
     "width": 400,
     "height": 533
+  },
+  {
+    "id": 96,
+    "title": "Jeevan Ya Bheema Con?",
+    "year": 2026,
+    "date_watched": "27-11-2026",
+    "rating_text": "8.4/10",
+    "cover_url": "assets/covers/movies/jeevan-ya-bheema-con.webp",
+    "width": 400,
+    "height": 578
+  },
+  {
+    "id": 97,
+    "title": "Ayan",
+    "year": 2009,
+    "date_watched": "28-11-2026",
+    "rating_text": "9.3/10",
+    "cover_url": "assets/covers/movies/ayan.webp",
+    "width": 400,
+    "height": 600
+  },
+  {
+    "id": 98,
+    "title": "7aum Arivu",
+    "year": 2011,
+    "date_watched": "28-11-2026",
+    "rating_text": "9.5/10",
+    "cover_url": "assets/covers/movies/7aum-arivu.webp",
+    "width": 400,
+    "height": 600
   }
 ]

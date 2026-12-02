@@ -1,6 +1,6 @@
 # scripts/ — archive CLI
 
-Python helpers for the data in `../data/*.json`. They exist so the ordering
+Python helpers for the data in `../src/data/*.json`. They exist so the ordering
 rules, key order, and cover-path rules live in one place instead of being
 retype into every command.
 
@@ -69,7 +69,7 @@ usually what was meant. The decision itself lives in one place,
 ## Rules encoded here
 
 **Categories and key order** — `archive.py:CATEGORIES` is the single source of
-truth. `animanga` stores its covers under `assets/covers/anime/`, which is the
+truth. `animanga` stores its covers under `public/assets/covers/anime/`, which is the
 one folder that doesn't match its id. `movies` carries `date_watched` and has
 no `author`; `shows` has neither, nor a `year`, because a show has multiple
 creators and no single watch date.
@@ -142,7 +142,7 @@ correspond to a bug that actually happened here:
 `save()` runs both halves of the validation *before* it opens the data file,
 then writes through a temporary file and `os.replace()`. A command that would
 have produced invalid data therefore fails with the file untouched, instead of
-leaving a broken `data/*.json` behind and raising afterwards.
+leaving a broken `src/data/*.json` behind and raising afterwards.
 
 ## Tests
 
@@ -154,14 +154,14 @@ python3 -m unittest discover -s tests
 `move()` in both directions, the `--before`/`--after` anchor arithmetic, and
 the `add`/`rate`/`reorder` command behaviour. The command tests point
 `archive.ROOT` at a temporary directory, so they never read or write the real
-`data/`.
+`src/data/`.
 
 ## Notes
 
 - Sorting is one ascending key plus `reverse=True`. Nothing negates a sort
   value, which is what silently broke `--sort title --descending` — there is
   no `-"abc"`.
-- Comments are deliberate here, unlike `app.js`, where AGENTS.md forbids them.
+- Comments are deliberate here, unlike `src/components/Archive.tsx`, where AGENTS.md forbids them.
 - `add.py` refuses to add an entry whose cover file is absent, so a bad slug
   fails loudly instead of rendering a grey box. It also rejects a filename
   another entry already uses, and does so before the write: `validate()` would

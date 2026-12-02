@@ -152,7 +152,9 @@ def make_cover(path: Path) -> None:
 
 def build_root(root: Path) -> None:
     for folder in ("books", "anime", "movies", "shows"):
-        (root / "assets" / "covers" / folder).mkdir(parents=True, exist_ok=True)
+        (root / "public" / "assets" / "covers" / folder).mkdir(
+            parents=True, exist_ok=True
+        )
     (root / "data").mkdir(parents=True, exist_ok=True)
     payload = {
         "books": BOOKS,
@@ -165,7 +167,7 @@ def build_root(root: Path) -> None:
             json.dumps(entries, indent=2) + "\n", encoding="utf-8"
         )
         for entry in entries:
-            make_cover(root / entry["cover_url"])
+            make_cover(root / "public" / entry["cover_url"])
 
 
 class Sandbox:
@@ -173,14 +175,15 @@ class Sandbox:
         self.root = root
 
     def __enter__(self) -> Sandbox:
-        self._saved = (A.ROOT, A.DATA_DIR, A.COVERS_DIR)
+        self._saved = (A.ROOT, A.DATA_DIR, A.PUBLIC_DIR, A.COVERS_DIR)
         A.ROOT = self.root
         A.DATA_DIR = self.root / "data"
-        A.COVERS_DIR = self.root / "assets" / "covers"
+        A.PUBLIC_DIR = self.root / "public"
+        A.COVERS_DIR = A.PUBLIC_DIR / "assets" / "covers"
         return self
 
     def __exit__(self, *exc: object) -> None:
-        A.ROOT, A.DATA_DIR, A.COVERS_DIR = self._saved
+        A.ROOT, A.DATA_DIR, A.PUBLIC_DIR, A.COVERS_DIR = self._saved
 
 
 class SandboxCase(unittest.TestCase):
@@ -387,13 +390,15 @@ class TestValidateEntries(SandboxCase):
 class TestValidateCovers(SandboxCase):
     def test_orphan_cover_is_caught(self) -> None:
         entries = A.load("books")
-        (self.root / "assets" / "covers" / "books" / "orphan.webp").write_bytes(b"x")
+        (
+            self.root / "public" / "assets" / "covers" / "books" / "orphan.webp"
+        ).write_bytes(b"x")
         problems = A.validate_covers("books", entries)
         self.assertTrue(any("orphan.webp" in p for p in problems))
 
     def test_missing_cover_is_caught(self) -> None:
         entries = A.load("books")
-        (self.root / "assets" / "covers" / "books" / "alpha.webp").unlink()
+        (self.root / "public" / "assets" / "covers" / "books" / "alpha.webp").unlink()
         problems = A.validate_covers("books", entries)
         self.assertTrue(any("alpha.webp" in p for p in problems))
 
@@ -524,7 +529,7 @@ class TestRateCli(SandboxCase):
 class TestAddCli(SandboxCase):
     def setUp(self) -> None:
         super().setUp()
-        make_cover(self.root / "assets" / "covers" / "books" / "delta.webp")
+        make_cover(self.root / "public" / "assets" / "covers" / "books" / "delta.webp")
 
     def test_add_reuses_an_existing_cover(self) -> None:
         args = Namespace(
