@@ -153,6 +153,7 @@ export default function App() {
   const tabRefs = useRef([]);
   const placed = useRef(false);
   const ticking = useRef(false);
+  const scrollFrame = useRef(0);
 
   const entries = DATA[category];
   const meta = CATEGORIES.find((c) => c.id === category);
@@ -218,21 +219,45 @@ export default function App() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const smoothTop = useCallback(() => {
+    cancelAnimationFrame(scrollFrame.current);
+    const start = window.scrollY;
+    if (reducedMotion() || start === 0) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const duration = 420;
+    const begun = performance.now();
+    const step = (now) => {
+      const p = Math.min((now - begun) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      window.scrollTo(0, Math.round(start * (1 - eased)));
+      if (p < 1) scrollFrame.current = requestAnimationFrame(step);
+    };
+    scrollFrame.current = requestAnimationFrame(step);
+  }, []);
+
+  useEffect(() => {
+    const stop = () => cancelAnimationFrame(scrollFrame.current);
+    window.addEventListener("wheel", stop, { passive: true });
+    window.addEventListener("touchstart", stop, { passive: true });
+    return () => {
+      stop();
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchstart", stop);
+    };
+  }, []);
+
   const select = useCallback(
     (id) => {
       if (id === category) return;
       setCategory(id);
       try {
         localStorage.setItem(KEY, id);
-      } catch {
-        return;
-      }
-      window.scrollTo({
-        top: 0,
-        behavior: reducedMotion() ? "auto" : "smooth",
-      });
+      } catch {}
+      smoothTop();
     },
-    [category],
+    [category, smoothTop],
   );
 
   const onKeyDown = useCallback(
@@ -253,7 +278,7 @@ export default function App() {
   );
 
   const toTop = () => {
-    window.scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" });
+    smoothTop();
     tabsRef.current?.querySelector(".tab-btn.active")?.focus({ preventScroll: true });
   };
 

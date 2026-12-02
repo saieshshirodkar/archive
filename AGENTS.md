@@ -51,7 +51,8 @@ Keep these behaviors:
 
 - **Boot:** `useState(savedCategory)` reads `localStorage` before first render, so the pill, grid, and ARIA state agree on load and refresh. No post-mount category change on boot.
 - **Switch:** 160ms opacity ramp only (`.4→1`) from the `switch-in` keyframes on `.book-grid`. No translate, stagger, or fade-out. The reduced-motion media query collapses it.
-- **Render:** `entries.map()` over the selected array; `<section key={category}>` remounts the grid for the fade. `scroll-behavior:smooth` (`auto` under `prefers-reduced-motion`), `overflow-anchor:none;`, `history.scrollRestoration='manual'`, scroll to top on switch.
+- **Render:** `entries.map()` over the selected array; `<section key={category}>` remounts the grid for the fade. `smoothTop()` animates scrolling with `requestAnimationFrame` easing (420ms, cancelable by wheel/touch), instant under reduced motion. No CSS `scroll-behavior:smooth`; `overflow-anchor:none;`, `history.scrollRestoration='manual'`, scroll to top on switch.
+- **Scroll performance:** `content-visibility:auto` on cards needs `--card-intrinsic` close to real card height or the scrollbar jitters; the 540px breakpoint uses 360px for the two-column phone layout. Don't add CSS smooth scroll back — it doesn't affect wheel input and fights the rAF easing.
 - **Images:** first 4 eager (`decoding=sync`, `fetchPriority=high`), rest lazy/async. Covers fill the grid column: `display:block; width:100%` with `aspect-ratio:2/3` + `object-fit:cover`. Every `<img>` carries `width`/`height` from its entry.
 - **States:** only empty (`No books yet.`) and success. Data is local, so loading/error states are dead code; don't reintroduce them.
 - **Tilt:** `tiltFor()` derives `--r` from a hash of id+title, stable across renders. Never `Math.random()`.
