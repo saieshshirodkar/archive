@@ -10,7 +10,7 @@ Personal media catalog for books, animanga, movies, and TV shows. Astro 7 static
 - One hydrated island: `src/components/Archive.tsx`, `client:load`; everything else renders static
 - Google Fonts: Geist + Geist Mono
 - Python dev via `uv` (`pyproject.toml`, dev dep `ruff`), venv at `.venv/`
-- `bun.lock` is the JS lockfile; npm scripts work with the installed dependencies
+- Bun is the JS runtime and package manager (`bun.lock`); use `bun run <script>`, never npm
 - Deployed on Vercel via `vercel --prod`
 
 ## Layout
@@ -52,7 +52,7 @@ Keep these behaviors:
 - **Race guard:** `token` in `loadCategory()`; every `await` followed by `if (mine !== token) return`.
 - **Boot:** `index.astro` imports `books.json` and passes it as `initial`, so books render without a fetch. Other categories load through `load()` with a `pending` promise map (no duplicate requests), then idle-preload. Cached tab switch must read `cache()` before touching DOM (no skeleton flash). A saved category from `localStorage` is restored in `onSettled()`.
 - **Switch:** 160ms opacity ramp only (`.4→1`) via `gridEl.animate()`. No translate, stagger, or fade-out. Skipped entirely when `reduceMotion()` says so (`matchMedia`, not just CSS).
-- **Render:** `<For>` over `items()`, `<Switch>` for error/loading/empty. `commit()` calls `flush()` before `scrollTo()` and indicator measurement. `scroll-behavior:auto; overflow-anchor:none;`, `history.scrollRestoration='manual'`, scroll to top on switch.
+- **Render:** `<For>` over `items()`, `<Switch>` for error/loading/empty. `commit()` calls `flush()` before `scrollTo()` and indicator measurement. `scroll-behavior:smooth` (`auto` under `prefers-reduced-motion`), `overflow-anchor:none;`, `history.scrollRestoration='manual'`, scroll to top on switch.
 - **Images:** first 4 eager (`decoding=sync`, `fetchpriority=high`), rest lazy/async; `markAboveFold()` promotes visible lazy covers. One delegated capture-phase `error` listener on the grid. Covers fill the grid column: `display:block; width:100%` with `aspect-ratio:2/3` + `object-fit:cover` (crop to 2:3). Every `<img>` carries `width`/`height` from its entry so layout reserves space.
 - **Fetch priority:** the visible tab loads at `priority: 'high'`; idle preloads of the other three use `'low'`. Every fetch uses `cache: 'no-store'`; do not let the browser cache stale data.
 - **States:** loading (skeleton + `aria-busy="true"`), empty (`No books yet.`), error (`role="alert"`, message, focused Retry button that re-fetches and clears both `cache` and `pending`). `aria-busy` must be `"false"` on the error path too, or the panel stays busy forever.
@@ -128,7 +128,7 @@ Run from repo root with `uv run`. `archive.py` is shared lib (not executed direc
 
 `save()` validates **before** writing, then writes through a temp file and `os.replace()`. A failed validation never reaches disk, so a bad command can't leave the repo broken.
 
-Ruff: `uv run ruff check scripts/ tests/` + `uv run ruff format --check scripts/ tests/` must pass (line length 88, rules E4/E7/E9/F/UP/EXE).
+Lint: `bun run lint` runs oxlint on `src/` (JS/TS) plus Ruff check and format on `scripts/` and `tests/` (line length 88, rules E4/E7/E9/F/UP/EXE).
 
 ## Tests
 
@@ -150,7 +150,7 @@ Covers `move()` in both directions, the `--before`/`--after` anchor math, `norma
 - Project is linked through `.vercel/project.json` (gitignored). `vercel whoami` checks auth; if the link is missing, `vercel link --yes --project saiesh-archive` restores it. Project name owns `saiesh-archive.vercel.app`.
 - `vercel.json` carries the cache policy: `/data/(.*)` is `no-store` so edits show up on the next load, `/assets/(.*)` is `max-age=300, must-revalidate` so a `cover.py --force` replacement lands within five minutes. Never add `immutable` or long `stale-while-revalidate` to either — that is what forced hard refreshes. `load()` also fetches with `cache: 'no-store'` as a second line of defense. Astro's hashed `/_astro/` files keep their default long cache.
 - `.vercelignore` is a deny-list, not a replacement for Vercel's defaults. Keep `src/` and `public/` uploadable (Astro needs the source at build time); keep `scripts/`, `tests/`, `AGENTS.md`, Python and project config out. Without it, `.env.local` and the whole repo would ship.
-- User checks UI in browser. `npm run check`, `npm run build` and `check.py` are enough for a quick pass. A headless browser run is a useful supplement for the states that are awkward to reach by hand (failed fetch, empty category, arrow-key traversal), but it is not a substitute for the user's own look at the page.
+- User checks UI in browser. `bun run check`, `bun run build` and `check.py` are enough for a quick pass. A headless browser run is a useful supplement for the states that are awkward to reach by hand (failed fetch, empty category, arrow-key traversal), but it is not a substitute for the user's own look at the page.
 - Never `pkill -f` a pattern in your own command. Capture `$!`, `kill $PID`.
 - No comments in JS/CSS code. Scripts: minimal comments only when needed, code should read clearly.
 - `.env.local` holds a legacy Vercel token, gitignored, never commit/share. `.vercelignore` excludes it from uploads. Live Vercel auth lives in `~/.local/share/com.vercel.cli/`, outside the repo.
@@ -161,11 +161,11 @@ Covers `move()` in both directions, the `--before`/`--after` anchor math, `norma
 ## Commands
 
 ```bash
-npm run dev                                                                # dev server
-npm run build                                                              # production build
-npm run check                                                              # astro check + tsc
-npm test                                                                   # tests + data validation
-npm run lint                                                               # ruff check + format
+bun run dev                                                                # dev server
+bun run build                                                              # production build
+bun run check                                                              # astro check + tsc
+bun run test                                                               # tests + data validation
+bun run lint                                                               # ruff check + format
 vercel --prod                                                              # deploy
 vercel whoami                                                              # auth check
 uv run python scripts/check.py                                             # validate data

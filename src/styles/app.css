@@ -51,7 +51,7 @@
 }
 
 html {
-  scroll-behavior: auto;
+  scroll-behavior: smooth;
   overflow-anchor: none;
   -webkit-text-size-adjust: 100%;
   background-color: var(--bg);
@@ -623,6 +623,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {

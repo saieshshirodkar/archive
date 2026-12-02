@@ -36,6 +36,7 @@ type Props = {
 }
 
 function savedCategory(): CategoryId | null {
+  if (typeof window === 'undefined') return null
   try {
     const saved = localStorage.getItem(KEY)
     return saved && CATEGORY_IDS.includes(saved as CategoryId)
@@ -58,7 +59,7 @@ function tiltFor(entry: Entry): string {
 
 export default function Archive(props: Props) {
   const first = CATEGORY_IDS[0]
-  const [category, setCategory] = createSignal<CategoryId>(first)
+  const [category, setCategory] = createSignal<CategoryId>(savedCategory() ?? first)
   const [items, setItems] = createSignal<Entry[] | null>(props.initial)
   const [status, setStatus] = createSignal<Status>('ready')
   const [cache, setCache] = createSignal<Partial<Record<CategoryId, Entry[]>>>({
@@ -82,22 +83,24 @@ export default function Archive(props: Props) {
   let tabsEl: HTMLDivElement | undefined
   let indicatorEl: HTMLSpanElement | undefined
   let gridEl: HTMLElement | undefined
+  let panelEl: HTMLElement | undefined
   let retryBtn: HTMLButtonElement | undefined
   const tabButtons: HTMLButtonElement[] = []
   let placed = false
   let painted = false
+  let restoring = false
   let token = 0
   let ticking = false
   let switchAnim: Animation | undefined
   const pending = new Map<CategoryId, Promise<Entry[]>>()
 
-  function updateIndicator(id: CategoryId) {
+  function updateIndicator(id: CategoryId, instant = false) {
     if (!tabsEl || !indicatorEl) return
     const active = tabButtons.find((b) => b.dataset.cat === id)
     if (!active) return
     const track = tabsEl.getBoundingClientRect()
     const box = active.getBoundingClientRect()
-    if (!placed) {
+    if (!placed || instant || restoring) {
       placed = true
       indicatorEl.style.transition = 'none'
       indicatorEl.style.width = `${box.width}px`
@@ -218,6 +221,18 @@ export default function Archive(props: Props) {
   )
 
   createEffect(
+    () => category(),
+    (id) => {
+      for (const btn of tabButtons) {
+        const on = btn.dataset.cat === id
+        btn.setAttribute('aria-selected', on ? 'true' : 'false')
+        btn.tabIndex = on ? 0 : -1
+      }
+      panelEl?.setAttribute('aria-labelledby', `tab-${id}`)
+    }
+  )
+
+  createEffect(
     () => ({ items: items(), status: status() }),
     (value) => {
       if (!painted) {
@@ -270,23 +285,28 @@ export default function Archive(props: Props) {
     gridEl?.addEventListener('error', onImageError, true)
 
     const onResize = () => {
-      updateIndicator(category())
+      updateIndicator(category(), true)
       markAboveFold()
     }
-    const onOrientation = () => setTimeout(() => updateIndicator(category()), 100)
+    const onOrientation = () =>
+      setTimeout(() => updateIndicator(category(), true), 100)
     window.addEventListener('resize', onResize, { passive: true })
     window.addEventListener('orientationchange', onOrientation, { passive: true })
-    document.fonts?.ready.then(() => updateIndicator(category()))
+    document.fonts?.ready.then(() => updateIndicator(category(), true))
 
     let ro: ResizeObserver | undefined
     if (tabsEl && typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(() => updateIndicator(category()))
+      ro = new ResizeObserver(() => updateIndicator(category(), true))
       ro.observe(tabsEl)
     }
 
-    updateIndicator(category())
-    const saved = savedCategory()
-    if (saved && saved !== category()) select(saved)
+    if (category() !== first) {
+      restoring = true
+      painted = false
+      void loadCategory()
+      restoring = false
+    }
+    updateIndicator(category(), true)
 
     const idle = window.requestIdleCallback
       ? (fn: () => void) => window.requestIdleCallback(fn, { timeout: 2000 })
@@ -316,10 +336,18 @@ export default function Archive(props: Props) {
               class="tabs"
               role="tablist"
               aria-label="Category"
-              ref={tabsEl}
+              ref={(el) => {
+                tabsEl = el
+              }}
               onKeyDown={onKeydown}
             >
-              <span class="tab-indicator" aria-hidden="true" ref={indicatorEl}></span>
+              <span
+                class="tab-indicator"
+                aria-hidden="true"
+                ref={(el) => {
+                  indicatorEl = el
+                }}
+              ></span>
               <For each={CATEGORIES}>
                 {(c, i) => (
                   <button
@@ -355,7 +383,10 @@ export default function Archive(props: Props) {
           role="tabpanel"
           aria-labelledby={`tab-${category()}`}
           aria-busy={items() === null && status() !== 'error' ? 'true' : 'false'}
-          ref={gridEl}
+          ref={(el) => {
+            gridEl = el
+            panelEl = el
+          }}
         >
           <Switch
             fallback={
@@ -411,7 +442,14 @@ export default function Archive(props: Props) {
                   Couldn't load {CATEGORY_BY_ID[category()].label.toLowerCase()}. The data
                   file may be missing.
                 </p>
-                <button type="button" class="retry-btn" ref={retryBtn} onClick={retry}>
+                <button
+                  type="button"
+                  class="retry-btn"
+                  ref={(el) => {
+                    retryBtn = el
+                  }}
+                  onClick={retry}
+                >
                   Retry
                 </button>
               </div>
