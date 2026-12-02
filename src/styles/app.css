@@ -217,6 +217,16 @@ body {
   row-gap: 48px;
   padding-top: var(--gutter-top);
   padding-bottom: var(--gutter-bottom);
+  animation: switch-in 160ms ease-out;
+}
+
+@keyframes switch-in {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .book-card,
