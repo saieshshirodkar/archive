@@ -978,5 +978,25 @@
     "cover_url": "assets/covers/movies/7aum-arivu.webp",
     "width": 400,
     "height": 600
+  },
+  {
+    "id": 99,
+    "title": "Aadarsha Kutumbam House No: 47 - AK47",
+    "year": 2026,
+    "date_watched": "03-12-2026",
+    "rating_text": "8.7/10",
+    "cover_url": "assets/covers/movies/aadarsha-kutumbam-house-no-47-ak47.webp",
+    "width": 400,
+    "height": 535
+  },
+  {
+    "id": 100,
+    "title": "The Holy Boy",
+    "year": 2025,
+    "date_watched": "03-12-2026",
+    "rating_text": "5/10",
+    "cover_url": "assets/covers/movies/the-holy-boy.webp",
+    "width": 400,
+    "height": 571
   }
 ]
