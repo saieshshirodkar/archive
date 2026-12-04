@@ -998,5 +998,25 @@
     "cover_url": "assets/covers/movies/the-holy-boy.webp",
     "width": 400,
     "height": 571
+  },
+  {
+    "id": 101,
+    "title": "Scene",
+    "year": 2026,
+    "date_watched": "04-12-2026",
+    "rating_text": "9.3/10",
+    "cover_url": "assets/covers/movies/scene.webp",
+    "width": 400,
+    "height": 600
+  },
+  {
+    "id": 102,
+    "title": "Dalimb",
+    "year": 2026,
+    "date_watched": "04-12-2026",
+    "rating_text": "7.8/10",
+    "cover_url": "assets/covers/movies/dalimb.webp",
+    "width": 400,
+    "height": 500
   }
 ]
