@@ -1018,5 +1018,35 @@
     "cover_url": "assets/covers/movies/dalimb.webp",
     "width": 400,
     "height": 500
+  },
+  {
+    "id": 103,
+    "title": "Eetha",
+    "year": 2026,
+    "date_watched": "05-12-2026",
+    "rating_text": "8.8/10",
+    "cover_url": "assets/covers/movies/eetha.webp",
+    "width": 400,
+    "height": 570
+  },
+  {
+    "id": 104,
+    "title": "Maatrubhumi: May War Rest in Peace",
+    "year": 2026,
+    "date_watched": "05-12-2026",
+    "rating_text": "1.5/10",
+    "cover_url": "assets/covers/movies/maatrubhumi-may-war-rest-in-peace.webp",
+    "width": 400,
+    "height": 533
+  },
+  {
+    "id": 105,
+    "title": "The Designer",
+    "year": 2026,
+    "date_watched": "05-12-2026",
+    "rating_text": "4/10",
+    "cover_url": "assets/covers/movies/the-designer.webp",
+    "width": 400,
+    "height": 593
   }
 ]
