@@ -1048,5 +1048,35 @@
     "cover_url": "assets/covers/movies/the-designer.webp",
     "width": 400,
     "height": 593
+  },
+  {
+    "id": 106,
+    "title": "Daayra",
+    "year": 2026,
+    "date_watched": "08-12-2026",
+    "rating_text": "7/10",
+    "cover_url": "assets/covers/movies/daayra.webp",
+    "width": 400,
+    "height": 593
+  },
+  {
+    "id": 107,
+    "title": "Haiku",
+    "year": 2026,
+    "date_watched": "08-12-2026",
+    "rating_text": "4/10",
+    "cover_url": "assets/covers/movies/haiku.webp",
+    "width": 400,
+    "height": 533
+  },
+  {
+    "id": 108,
+    "title": "Home",
+    "year": 2021,
+    "date_watched": "09-12-2026",
+    "rating_text": "9.4/10",
+    "cover_url": "assets/covers/movies/home.webp",
+    "width": 400,
+    "height": 500
   }
 ]
