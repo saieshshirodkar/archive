@@ -1078,5 +1078,75 @@
     "cover_url": "assets/covers/movies/home.webp",
     "width": 400,
     "height": 500
+  },
+  {
+    "id": 109,
+    "title": "Bullet Train",
+    "year": 2022,
+    "date_watched": "09-12-2026",
+    "rating_text": "6.9/10",
+    "cover_url": "assets/covers/movies/bullet-train.webp",
+    "width": 400,
+    "height": 593
+  },
+  {
+    "id": 110,
+    "title": "The Machinist",
+    "year": 2004,
+    "date_watched": "09-12-2026",
+    "rating_text": "8.1/10",
+    "cover_url": "assets/covers/movies/the-machinist.webp",
+    "width": 400,
+    "height": 592
+  },
+  {
+    "id": 111,
+    "title": "Bouma",
+    "year": 2026,
+    "date_watched": "10-12-2026",
+    "rating_text": "8.3/10",
+    "cover_url": "assets/covers/movies/bouma.webp",
+    "width": 400,
+    "height": 600
+  },
+  {
+    "id": 112,
+    "title": "Summer Holidays",
+    "year": 2026,
+    "date_watched": "10-12-2026",
+    "rating_text": "8.7/10",
+    "cover_url": "assets/covers/movies/summer-holidays.webp",
+    "width": 400,
+    "height": 600
+  },
+  {
+    "id": 113,
+    "title": "John Doe",
+    "year": 2026,
+    "date_watched": "11-12-2026",
+    "rating_text": "5/10",
+    "cover_url": "assets/covers/movies/john-doe.webp",
+    "width": 400,
+    "height": 600
+  },
+  {
+    "id": 114,
+    "title": "Aaram",
+    "year": 2026,
+    "date_watched": "11-12-2026",
+    "rating_text": "6/10",
+    "cover_url": "assets/covers/movies/aaram.webp",
+    "width": 400,
+    "height": 533
+  },
+  {
+    "id": 115,
+    "title": "DNK",
+    "year": 2026,
+    "date_watched": "11-12-2026",
+    "rating_text": "3/10",
+    "cover_url": "assets/covers/movies/dnk.webp",
+    "width": 400,
+    "height": 534
   }
 ]
