@@ -1148,5 +1148,35 @@
     "cover_url": "assets/covers/movies/dnk.webp",
     "width": 400,
     "height": 534
+  },
+  {
+    "id": 116,
+    "title": "O.M: Operation Mole",
+    "year": 2026,
+    "date_watched": "13-12-2026",
+    "rating_text": "8.4/10",
+    "cover_url": "assets/covers/movies/om-operation-mole.webp",
+    "width": 400,
+    "height": 574
+  },
+  {
+    "id": 117,
+    "title": "Her",
+    "year": 2013,
+    "date_watched": "14-12-2026",
+    "rating_text": "5/10",
+    "cover_url": "assets/covers/movies/her.webp",
+    "width": 400,
+    "height": 592
+  },
+  {
+    "id": 118,
+    "title": "Court: State vs A Nobody",
+    "year": 2025,
+    "date_watched": "15-12-2026",
+    "rating_text": "8.9/10",
+    "cover_url": "assets/covers/movies/court-state-vs-a-nobody.webp",
+    "width": 400,
+    "height": 533
   }
 ]
