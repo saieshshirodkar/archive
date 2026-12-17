@@ -1178,5 +1178,65 @@
     "cover_url": "assets/covers/movies/court-state-vs-a-nobody.webp",
     "width": 400,
     "height": 533
+  },
+  {
+    "id": 119,
+    "title": "Main Vaapas Aaunga",
+    "year": 2026,
+    "date_watched": "15-12-2026",
+    "rating_text": "8.1/10",
+    "cover_url": "assets/covers/movies/main-vaapas-aaunga.webp",
+    "width": 400,
+    "height": 593
+  },
+  {
+    "id": 120,
+    "title": "Batman Begins",
+    "year": 2005,
+    "date_watched": "15-12-2026",
+    "rating_text": "8.4/10",
+    "cover_url": "assets/covers/movies/batman-begins.webp",
+    "width": 400,
+    "height": 592
+  },
+  {
+    "id": 121,
+    "title": "The Dark Knight",
+    "year": 2008,
+    "date_watched": "15-12-2026",
+    "rating_text": "8.9/10",
+    "cover_url": "assets/covers/movies/the-dark-knight.webp",
+    "width": 400,
+    "height": 592
+  },
+  {
+    "id": 122,
+    "title": "The Dark Knight Rises",
+    "year": 2012,
+    "date_watched": "15-12-2026",
+    "rating_text": "8.3/10",
+    "cover_url": "assets/covers/movies/the-dark-knight-rises.webp",
+    "width": 400,
+    "height": 592
+  },
+  {
+    "id": 123,
+    "title": "Perfect Blue",
+    "year": 1997,
+    "date_watched": "16-12-2026",
+    "rating_text": "8.8/10",
+    "cover_url": "assets/covers/movies/perfect-blue.webp",
+    "width": 400,
+    "height": 593
+  },
+  {
+    "id": 124,
+    "title": "Avengers: Doomsday",
+    "year": 2026,
+    "date_watched": "17-12-2026",
+    "rating_text": "9.2/10",
+    "cover_url": "assets/covers/movies/avengers-doomsday.webp",
+    "width": 400,
+    "height": 639
   }
 ]
