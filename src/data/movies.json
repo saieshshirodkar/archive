@@ -1238,5 +1238,25 @@
     "cover_url": "assets/covers/movies/avengers-doomsday.webp",
     "width": 400,
     "height": 639
+  },
+  {
+    "id": 125,
+    "title": "Golam",
+    "year": 2024,
+    "date_watched": "18-12-2026",
+    "rating_text": "8.4/10",
+    "cover_url": "assets/covers/movies/golam.webp",
+    "width": 400,
+    "height": 533
+  },
+  {
+    "id": 126,
+    "title": "Ludo",
+    "year": 2020,
+    "date_watched": "18-12-2026",
+    "rating_text": "8.5/10",
+    "cover_url": "assets/covers/movies/ludo.webp",
+    "width": 400,
+    "height": 564
   }
 ]

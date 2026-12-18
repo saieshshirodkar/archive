@@ -654,5 +654,13 @@
     "cover_url": "assets/covers/shows/prison-break.webp",
     "width": 400,
     "height": 555
+  },
+  {
+    "id": 83,
+    "title": "Adarsh Baal Vidyalaya",
+    "rating_text": "8.7/10",
+    "cover_url": "assets/covers/shows/adarsh-baal-vidyalaya.webp",
+    "width": 400,
+    "height": 500
   }
 ]
