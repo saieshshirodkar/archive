@@ -1258,5 +1258,25 @@
     "cover_url": "assets/covers/movies/ludo.webp",
     "width": 400,
     "height": 564
+  },
+  {
+    "id": 127,
+    "title": "Dhuruvangal Pathinaaru",
+    "year": 2016,
+    "date_watched": "23-12-2026",
+    "rating_text": "8.2/10",
+    "cover_url": "assets/covers/movies/dhuruvangal-pathinaaru.webp",
+    "width": 400,
+    "height": 600
+  },
+  {
+    "id": 128,
+    "title": "Hail Mary",
+    "year": 2026,
+    "date_watched": "24-12-2026",
+    "rating_text": "7.7/10",
+    "cover_url": "assets/covers/movies/hail-mary.webp",
+    "width": 400,
+    "height": 563
   }
 ]
