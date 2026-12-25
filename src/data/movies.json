@@ -1278,5 +1278,45 @@
     "cover_url": "assets/covers/movies/hail-mary.webp",
     "width": 400,
     "height": 563
+  },
+  {
+    "id": 129,
+    "title": "Proxies",
+    "year": 2026,
+    "date_watched": "24-12-2026",
+    "rating_text": "8/10",
+    "cover_url": "assets/covers/movies/proxies.webp",
+    "width": 400,
+    "height": 600
+  },
+  {
+    "id": 130,
+    "title": "Aakasamlo Oka Tara",
+    "year": 2026,
+    "date_watched": "25-12-2026",
+    "rating_text": "8.7/10",
+    "cover_url": "assets/covers/movies/aakasamlo-oka-tara.webp",
+    "width": 400,
+    "height": 560
+  },
+  {
+    "id": 131,
+    "title": "Vrushakarma",
+    "year": 2026,
+    "date_watched": "25-12-2026",
+    "rating_text": "7.5/10",
+    "cover_url": "assets/covers/movies/vrushakarma.webp",
+    "width": 400,
+    "height": 600
+  },
+  {
+    "id": 132,
+    "title": "Cosmic Samson",
+    "year": 2026,
+    "date_watched": "25-12-2026",
+    "rating_text": "7.3/10",
+    "cover_url": "assets/covers/movies/cosmic-samson.webp",
+    "width": 400,
+    "height": 533
   }
 ]
