@@ -708,5 +708,75 @@
     "year": 2018,
     "width": 400,
     "height": 616
+  },
+  {
+    "id": 72,
+    "title": "Harry Potter and the Philosopher's Stone",
+    "author": "J.K. Rowling",
+    "rating_text": "7.5/10",
+    "cover_url": "assets/covers/books/harry-potter-and-the-philosophers-stone.webp",
+    "year": 1997,
+    "width": 400,
+    "height": 615
+  },
+  {
+    "id": 73,
+    "title": "Harry Potter and the Chamber of Secrets",
+    "author": "J.K. Rowling",
+    "rating_text": "8/10",
+    "cover_url": "assets/covers/books/harry-potter-and-the-chamber-of-secrets.webp",
+    "year": 1998,
+    "width": 400,
+    "height": 614
+  },
+  {
+    "id": 74,
+    "title": "Harry Potter and the Prisoner of Azkaban",
+    "author": "J.K. Rowling",
+    "rating_text": "7.7/10",
+    "cover_url": "assets/covers/books/harry-potter-and-the-prisoner-of-azkaban.webp",
+    "year": 1999,
+    "width": 400,
+    "height": 614
+  },
+  {
+    "id": 75,
+    "title": "Harry Potter and the Goblet of Fire",
+    "author": "J.K. Rowling",
+    "rating_text": "7/10",
+    "cover_url": "assets/covers/books/harry-potter-and-the-goblet-of-fire.webp",
+    "year": 2000,
+    "width": 400,
+    "height": 613
+  },
+  {
+    "id": 76,
+    "title": "Harry Potter and the Order of the Phoenix",
+    "author": "J.K. Rowling",
+    "rating_text": "7.2/10",
+    "cover_url": "assets/covers/books/harry-potter-and-the-order-of-the-phoenix.webp",
+    "year": 2003,
+    "width": 400,
+    "height": 613
+  },
+  {
+    "id": 77,
+    "title": "Harry Potter and the Half-Blood Prince",
+    "author": "J.K. Rowling",
+    "rating_text": "7.3/10",
+    "cover_url": "assets/covers/books/harry-potter-and-the-half-blood-prince.webp",
+    "year": 2005,
+    "width": 400,
+    "height": 614
+  },
+  {
+    "id": 78,
+    "title": "Harry Potter and the Deathly Hallows",
+    "author": "J.K. Rowling",
+    "rating_text": "8.2/10",
+    "cover_url": "assets/covers/books/harry-potter-and-the-deathly-hallows.webp",
+    "year": 2007,
+    "width": 400,
+    "height": 617
   }
 ]

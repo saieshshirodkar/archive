@@ -1318,5 +1318,105 @@
     "cover_url": "assets/covers/movies/cosmic-samson.webp",
     "width": 400,
     "height": 533
+  },
+  {
+    "id": 133,
+    "title": "Lambodhara 2.0",
+    "year": 2026,
+    "date_watched": "25-12-2026",
+    "rating_text": "2/10",
+    "cover_url": "assets/covers/movies/lambodhara-20.webp",
+    "width": 400,
+    "height": 600
+  },
+  {
+    "id": 134,
+    "title": "Haiwaan",
+    "year": 2026,
+    "date_watched": "25-12-2026",
+    "rating_text": "1/10",
+    "cover_url": "assets/covers/movies/haiwaan.webp",
+    "width": 400,
+    "height": 593
+  },
+  {
+    "id": 135,
+    "title": "Harry Potter and the Philosopher's Stone",
+    "year": 2001,
+    "date_watched": "26-12-2026",
+    "rating_text": "7.5/10",
+    "cover_url": "assets/covers/movies/harry-potter-and-the-philosophers-stone.webp",
+    "width": 400,
+    "height": 589
+  },
+  {
+    "id": 136,
+    "title": "Harry Potter and the Chamber of Secrets",
+    "year": 2002,
+    "date_watched": "26-12-2026",
+    "rating_text": "8/10",
+    "cover_url": "assets/covers/movies/harry-potter-and-the-chamber-of-secrets.webp",
+    "width": 400,
+    "height": 576
+  },
+  {
+    "id": 137,
+    "title": "Harry Potter and the Prisoner of Azkaban",
+    "year": 2004,
+    "date_watched": "26-12-2026",
+    "rating_text": "7.7/10",
+    "cover_url": "assets/covers/movies/harry-potter-and-the-prisoner-of-azkaban.webp",
+    "width": 400,
+    "height": 591
+  },
+  {
+    "id": 138,
+    "title": "Harry Potter and the Goblet of Fire",
+    "year": 2005,
+    "date_watched": "26-12-2026",
+    "rating_text": "7/10",
+    "cover_url": "assets/covers/movies/harry-potter-and-the-goblet-of-fire.webp",
+    "width": 400,
+    "height": 591
+  },
+  {
+    "id": 139,
+    "title": "Harry Potter and the Order of the Phoenix",
+    "year": 2007,
+    "date_watched": "26-12-2026",
+    "rating_text": "7.2/10",
+    "cover_url": "assets/covers/movies/harry-potter-and-the-order-of-the-phoenix.webp",
+    "width": 400,
+    "height": 600
+  },
+  {
+    "id": 140,
+    "title": "Harry Potter and the Half-Blood Prince",
+    "year": 2009,
+    "date_watched": "26-12-2026",
+    "rating_text": "7.3/10",
+    "cover_url": "assets/covers/movies/harry-potter-and-the-half-blood-prince.webp",
+    "width": 400,
+    "height": 617
+  },
+  {
+    "id": 141,
+    "title": "Harry Potter and the Deathly Hallows – Part 1",
+    "year": 2010,
+    "date_watched": "26-12-2026",
+    "rating_text": "8/10",
+    "cover_url": "assets/covers/movies/harry-potter-and-the-deathly-hallows-part-1.webp",
+    "width": 400,
+    "height": 592
+  },
+  {
+    "id": 142,
+    "title": "Harry Potter and the Deathly Hallows – Part 2",
+    "year": 2011,
+    "date_watched": "26-12-2026",
+    "rating_text": "8.4/10",
+    "cover_url": "assets/covers/movies/harry-potter-and-the-deathly-hallows-part-2.webp",
+    "width": 400,
+    "height": 600
   }
 ]
